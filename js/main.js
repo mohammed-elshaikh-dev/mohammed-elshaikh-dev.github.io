@@ -6,8 +6,8 @@ let lang=localStorage.getItem("portfolio-language")||"en";
 const root=document.documentElement;
 function applyLanguage(){const t=translations[lang];root.lang=lang;root.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const value=t[el.dataset.i18n];if(value!==undefined)el.innerHTML=value});document.querySelectorAll("[data-lang-toggle]").forEach(el=>{el.textContent=lang==="en"?"العربية":"English";el.setAttribute("aria-label",lang==="en"?"Switch to Arabic":"التبديل إلى الإنجليزية")});}
 document.querySelectorAll("[data-lang-toggle]").forEach(el=>el.addEventListener("click",()=>{lang=lang==="en"?"ar":"en";localStorage.setItem("portfolio-language",lang);applyLanguage()}));
-const savedTheme=localStorage.getItem("portfolio-theme");if(savedTheme)root.dataset.theme=savedTheme;
+const savedTheme=localStorage.getItem("portfolio-theme");if(savedTheme && savedTheme!=="auto")root.dataset.theme=savedTheme;else root.removeAttribute("data-theme");
 const themeButton=document.querySelector("[data-theme-toggle]");
-function updateThemeButton(){if(themeButton){const dark=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);themeButton.textContent=dark?"☀":"☾";themeButton.setAttribute("aria-label",dark?"Use light theme":"Use dark theme")}}
-themeButton?.addEventListener("click",()=>{const dark=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);root.dataset.theme=dark?"light":"dark";localStorage.setItem("portfolio-theme",root.dataset.theme);updateThemeButton()});
+function updateThemeButton(){if(themeButton){const theme=localStorage.getItem("portfolio-theme")||"auto";themeButton.textContent=theme==="auto"?"◐":theme==="dark"?"☀":"☾";themeButton.setAttribute("aria-label",theme==="auto"?"Theme: automatic":theme==="dark"?"Theme: dark":"Theme: light")}}
+themeButton?.addEventListener("click",()=>{const current=localStorage.getItem("portfolio-theme")||"auto";const next=current==="auto"?"light":current==="light"?"dark":"auto";if(next==="auto")root.removeAttribute("data-theme");else root.dataset.theme=next;localStorage.setItem("portfolio-theme",next);updateThemeButton()});
 applyLanguage();updateThemeButton();document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new Date().getFullYear());
