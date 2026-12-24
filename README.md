@@ -1,19 +1,41 @@
 # Mohammed — Data Analytics Portfolio
 
-A lightweight, responsive portfolio built with plain HTML, CSS, and JavaScript. No build tools or paid services are required.
+A responsive, two-page portfolio built with plain HTML, CSS, and minimal vanilla JavaScript. It has no build step, framework, or external runtime dependency.
 
 ## Pages
-- `index.html` — portfolio homepage
-- `projects/subscription-churn.html` — first project case study
+- `index.html` — homepage, profile, skills, featured project, and contact links.
+- `case-study/subscription-churn.html` — detailed case study with findings, limitations, recommendation, and reproduction steps.
 
-## Languages
-English and Arabic are supported, including RTL layout. The selected language is saved in the browser and shared across pages. German is not yet available.
+## Structure
+```
+.
+├── index.html
+├── case-study/
+│   └── subscription-churn.html
+├── css/
+│   ├── styles.css
+│   └── case-study.css
+├── js/
+│   └── main.js
+└── README.md
+```
 
 ## Publish with GitHub Pages
-In the repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**, then save.
+4. Wait for the deployment to complete. The site is served from the repository root.
 
-## Project links
+## Project sources
 - GitHub profile: https://github.com/mohammed-elshaikh-dev
-- Subscription Churn Analysis: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis
+- Subscription Churn Analysis repository: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis
+- Analytical report: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/reports/subscription-churn-analysis-report.md
 
-The portfolio is a work in progress. Project claims and listed skills should be updated as supporting work is completed.
+## Before publishing / maintenance checklist
+- Confirm the public contact email is current.
+- Add a CV link only after a final PDF has been committed to this repository.
+- Add a favicon if a final personal mark is available.
+- Update project statistics and findings whenever the source analysis changes.
+- Keep course and certificate status accurate; do not mark in-progress credentials as completed.
+
+The portfolio intentionally uses English only in this version. No incomplete language toggle is provided.
