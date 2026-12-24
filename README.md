@@ -1,10 +1,17 @@
-# Mohammed — Data Analytics Portfolio
+# Mohammed — Data & Computer Science Portfolio
 
-A responsive, two-page portfolio built with plain HTML, CSS, and minimal vanilla JavaScript. It has no build step, framework, or external runtime dependency.
+A responsive bilingual (English/Arabic) static portfolio built with plain HTML, CSS, and vanilla JavaScript. No build step or framework is required.
 
 ## Pages
-- `index.html` — homepage, profile, skills, featured project, and contact links.
-- `case-study/subscription-churn.html` — detailed case study with findings, limitations, recommendation, and reproduction steps.
+- `index.html` — bilingual portfolio homepage, selected work, development directions, skills, learning, and contact.
+- `case-study/subscription-churn.html` — detailed English case study.
+
+## Features
+- English and Arabic interface with RTL layout.
+- Automatic light/dark theme based on the operating system, with a manual override.
+- Theme and language choices persist in the browser.
+- Responsive layout and reduced-motion support.
+- Expandable project collection: current completed work is distinguished from future development directions.
 
 ## Structure
 ```
@@ -21,21 +28,11 @@ A responsive, two-page portfolio built with plain HTML, CSS, and minimal vanilla
 ```
 
 ## Publish with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Wait for the deployment to complete. The site is served from the repository root.
+Use **Settings → Pages → Deploy from a branch**, select `main` and `/(root)`.
 
 ## Project sources
 - GitHub profile: https://github.com/mohammed-elshaikh-dev
-- Subscription Churn Analysis repository: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis
+- Subscription Churn Analysis: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis
 - Analytical report: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/reports/subscription-churn-analysis-report.md
 
-## Before publishing / maintenance checklist
-- Confirm the public contact email is current.
-- Add a CV link only after a final PDF has been committed to this repository.
-- Add a favicon if a final personal mark is available.
-- Update project statistics and findings whenever the source analysis changes.
-- Keep course and certificate status accurate; do not mark in-progress credentials as completed.
-
-The portfolio intentionally uses English only in this version. No incomplete language toggle is provided.
+The portfolio currently presents one completed and documented case study. Other areas are clearly described as development directions, not as completed projects.
