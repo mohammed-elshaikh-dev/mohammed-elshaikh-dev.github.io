@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="دراسة وصفية واستدلالية لأنماط إلغاء الاشتراكات، والارتباطات الإحصائية، والقيود المنهجية، والخطوة التجريبية المقترحة.">
+<meta name="theme-color" content="#f6f7f4">
+<link rel="canonical" href="https://mohammed-elshaikh-dev.github.io/case-study/subscription-churn-ar.html">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/case-study.css">
+<title>تحليل إلغاء الاشتراكات — محمد</title>
+<style>
+.ar-case{font-family:Tahoma,Arial,sans-serif}.ar-case .case-hero h1,.ar-case .case-section h2{letter-spacing:0}.ar-case .case-sidebar{right:auto}.ar-case .callout{border-left:0;border-right:3px solid var(--accent)}.ar-case .comparison-row{direction:rtl}.ar-case th,.ar-case td{text-align:right}.ar-case .code-panel pre{direction:ltr;text-align:left}.language-link{display:inline-block;margin-inline-start:18px;color:var(--accent);font-size:.82rem;font-weight:800}
+</style>
+</head>
+<body class="ar-case">
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="container header-inner">
+<a class="wordmark" href="../">MOHAMMED<span>.</span></a>
+<nav class="main-nav" aria-label="التنقل الرئيسي"><a href="../#work">المشروعات</a><a href="../#about">نبذة عني</a><a href="../#contact">التواصل</a></nav>
+<a class="header-link" href="subscription-churn.html">English ↗</a>
+</div></header>
+<main id="main" class="case-main">
+<section class="case-hero"><div class="container">
+<a class="back-link" href="../">← العودة إلى الملف المهني</a>
+<p class="eyebrow">دراسة حالة 01 · تحليل البيانات</p>
+<h1>تحليل <span>إلغاء</span> الاشتراكات</h1>
+<p class="case-lead">ما خصائص المشتركين المرتبطة بالإلغاء؟ وما قوة هذه الارتباطات؟ وأي فرضية تستحق اختبارًا لاحقًا؟</p>
+<div class="case-meta"><span>تحليل وصفي واستدلالي</span><span>PYTHON · SQL · STATISTICS</span><span>24 ديسمبر 2026</span></div>
+</div></section>
+<section class="container overview-strip" aria-label="ملخص البيانات">
+<div><strong>2,400</strong><span>سجلًا</span></div><div><strong>12</strong><span>عمودًا أصليًا</span></div><div><strong>223</strong><span>حالة إلغاء</span></div><div><strong>9.29%</strong><span>معدل الإلغاء المرصود</span></div>
+</section>
+<div class="container case-layout">
+<aside class="case-sidebar"><p class="sidebar-label">محتويات الصفحة</p><a href="#question">01 · السؤال</a><a href="#data">02 · البيانات</a><a href="#method">03 · المنهج</a><a href="#findings">04 · النتائج</a><a href="#limits">05 · القيود</a><a href="#action">06 · التوصية</a><a href="#reproduce">07 · إعادة التنفيذ</a></aside>
+<div class="case-content">
+<section class="case-section" id="question"><p class="section-kicker">01 / السؤال</p><h2>البدء بسؤال تفسيري.</h2><p>لم يكن الهدف التنبؤ بالمشترك الذي سيلغي اشتراكه، بل مقارنة من ألغوا اشتراكاتهم بمن استمروا، وقياس قوة الارتباطات المرصودة، وتحديد فرضية تشغيلية يمكن اختبارها مستقبلًا.</p><div class="callout"><strong>حدود الاستدلال</strong><p>هذه دراسة تفسيرية لبيانات رصدية. وجود ارتباط إحصائي لا يثبت أن الخاصية تسببت في الإلغاء.</p></div></section>
+<section class="case-section" id="data"><p class="section-kicker">02 / البيانات</p><h2>ماذا تحتوي مجموعة البيانات؟</h2><p>تتكون البيانات الخام من 2,400 سجل و12 عمودًا أصليًا. سُجلت 223 حالة إلغاء (9.29%)، مقابل 2,177 اشتراكًا مستمرًا (90.71%). لم تُعدّل الدراسة توزيع الفئات اصطناعيًا.</p><div class="data-split" role="img" aria-label="223 حالة إلغاء من أصل 2400"><div class="split-cancelled"></div><div class="split-retained"></div></div><div class="split-legend"><span><i class="legend-dot cancelled"></i>ملغى: 223 (9.29%)</span><span><i class="legend-dot retained"></i>مستمر: 2,177 (90.71%)</span></div><p class="small-note">مصدر البيانات وآلية جمعها وتاريخ استخراجها وإطار المعاينة غير موثقة بالكامل؛ لذلك لا تصنف الدراسة البيانات على أنها حقيقية أو اصطناعية.</p></section>
+<section class="case-section" id="method"><p class="section-kicker">03 / المنهج</p><h2>سير عمل موثق من ست مراحل.</h2><p>تتبع الدراسة مراحل Google Data Analytics الست، وتجمع بين المقارنات الوصفية والاختبارات الإحصائية وحجوم الأثر والانحدار اللوجستي المعدّل وتحليل الحساسية وإعادة المعاينة Bootstrap.</p><ol class="workflow-list"><li><span>ASK · السؤال</span><p>تحديد السؤال التحليلي والنتيجة والنطاق.</p></li><li><span>PREPARE · الإعداد</span><p>فحص البيانات الخام وبنيتها والقيود الموثقة.</p></li><li><span>PROCESS · المعالجة</span><p>حفظ الملف الخام وتوثيق التحويلات والتحقق من البيانات المعالجة.</p></li><li><span>ANALYZE · التحليل</span><p>مقارنة المجموعات وقياس حجوم الأثر واختبار الارتباطات وبناء النماذج المعدّلة.</p></li><li><span>SHARE · العرض</span><p>عرض التقديرات وعدم اليقين والقيود والمخرجات القابلة لإعادة التنفيذ.</p></li><li><span>ACT · الإجراء</span><p>اقتراح اختبار مستقبلي بدل الادعاء بفاعلية تدخل مثبت.</p></li></ol>
+<h3>قرارات منهجية أساسية</h3><ul><li>لم تُحذف سجلات ولم تُعوّض القيم المفقودة.</li><li>استُبعد السعر الشهري مع الخطة لأن الحقلين متطابقان تمامًا في هذه البيانات.</li><li>استُبعدت مدة الاشتراك من التحليل الأساسي لعدم وضوح تعريفها ومرجع قياسها.</li><li>استُبعدت المعرّفات وتواريخ الاشتراك والعلامة التشخيصية من المتغيرات التفسيرية.</li><li>لم تُستخدم الدقة Accuracy كمقياس رئيسي لأن حالات الإلغاء لا تمثل سوى 9.29% من السجلات.</li></ul></section>
+<section class="case-section" id="findings"><p class="section-kicker">04 / النتائج</p><h2>ما الذي أظهره التحليل؟</h2><p>تصف حجوم الأثر التالية ارتباطات داخل مجموعة البيانات، ولا تمثل آثارًا سببية أو قواعد مؤكدة للتنبؤ بمخاطر الإلغاء.</p>
+<div class="finding"><div class="finding-heading"><h3>تذاكر الدعم</h3><span class="finding-value">0.201</span></div><p>حجم أثر Rank-biserial، وهو أقوى ارتباط ثنائي أبلغت عنه الدراسة. ظل ذا دلالة إحصائية بعد تصحيح Holm (القيمة الاحتمالية المعدّلة أقل من 0.001).</p><span class="finding-tag">ارتباط ثنائي المتغيرات</span></div>
+<div class="finding"><div class="finding-heading"><h3>حضور التهيئة الأولية Onboarding</h3><span class="finding-value">V = 0.068</span></div><p>يشير معامل Cramér’s V إلى ارتباط صغير. بلغ معدل الإلغاء المرصود 11.51% لدى غير الحاضرين، مقابل 7.46% لدى الحاضرين.</p><div class="comparison-chart" role="img" aria-label="معدل الإلغاء 11.51 بالمئة لغير الحاضرين و7.46 بالمئة للحاضرين"><div class="comparison-row"><span>لم يحضر</span><div class="comparison-track"><i style="width:100%"></i></div><strong>11.51%</strong></div><div class="comparison-row"><span>حضر</span><div class="comparison-track"><i style="width:64.8%"></i></div><strong>7.46%</strong></div></div><span class="finding-tag">ارتباط ثنائي · قيمة p بعد Holm = 0.00516</span></div>
+<div class="finding"><div class="finding-heading"><h3>الجلسات الشهرية</h3><span class="finding-value">−0.113</span></div><p>حجم أثر Rank-biserial. ظل الارتباط الثنائي دالًا بعد تصحيح Holm (القيمة الاحتمالية المعدّلة = 0.02676). حسّن الحد التربيعي ملاءمة نموذج المتغير الواحد (LRT = 25.429، p = 4.59 × 10⁻⁷)، بما يشير إلى علاقة غير خطية.</p><span class="finding-tag">اختبار نمط غير خطي</span></div>
+<h3>ارتباطات النموذج المعدّل</h3><p>في نموذج الانحدار اللوجستي الكامل، ارتبطت الفوترة الشهرية بارتفاع أرجحية الإلغاء مقارنة بالفوترة السنوية، مع تثبيت المتغيرات الأخرى المدرجة.</p>
+<div class="table-wrap"><table><thead><tr><th>المقارنة</th><th>Adjusted OR</th><th>فاصل الثقة 95%</th><th>p-value</th></tr></thead><tbody><tr><td>شهري مقابل سنوي</td><td>1.528</td><td>1.123–2.080</td><td>0.0070</td></tr><tr><td>Business مقابل Basic</td><td>0.671</td><td>0.473–0.952</td><td>0.0255</td></tr><tr><td>Advanced مقابل Basic</td><td>0.628</td><td>0.448–0.880</td><td>0.0068</td></tr><tr><td>عدم حضور التهيئة مقابل الحضور</td><td>1.670</td><td>1.256–2.220</td><td>0.0004</td></tr></tbody></table></div>
+<p class="small-note">تعني نسبة أرجحية 1.528 ارتفاع الأرجحية بنسبة 52.8% مقارنة بالفئة المرجعية، لا زيادة احتمال الإلغاء بمقدار 52.8 نقطة مئوية. كما أن تقدير التهيئة حساس بوجه خاص لعدم توثيق توقيت قياس هذا الحقل.</p>
+<h3>حساسية النموذج</h3><p>ظلت اتجاهات تقديرات الفوترة والخطة متقاربة في نموذج حساسية أوسع استبعد تذاكر الدعم والجلسات الشهرية والخصم والتهيئة. مثلًا، بلغت نسبة أرجحية الفوترة الشهرية مقابل السنوية 1.4406 (فاصل ثقة 95%: 1.0673–1.9444). لا يحل ذلك مشكلات مصدر البيانات أو توقيت القياس أو العوامل المربكة غير المرصودة.</p></section>
+<section class="case-section" id="limits"><p class="section-kicker">05 / القيود</p><h2>ما الذي لا تستطيع البيانات إثباته؟</h2><ul><li><strong>نقص توثيق مصدر البيانات:</strong> المصدر وآلية الجمع وتاريخ الاستخراج وإطار المعاينة غير موثقة بالكامل.</li><li><strong>غموض توقيت القياس:</strong> توقيت تذاكر الدعم والجلسات والخصومات والتهيئة غير معروف، وقد تكون بعض الحقول قِيست بعد ظهور خطر الإلغاء أو استجابة له.</li><li><strong>عدم يقين بشأن بعض الحقول:</strong> لا تؤكد وثائق المصدر توقيت الخطة ودورة الفوترة وطريقة الدفع.</li><li><strong>الطبيعة الرصدية:</strong> لا يحدد التحليل آثارًا سببية، وقد تبقى عوامل مربكة وآليات اختيار غير مرصودة.</li><li><strong>غياب المتغيرات المالية:</strong> لا يمكن تقدير خسارة الإيرادات أو تكلفة التدخل أو العائد على الاستثمار بصورة منضبطة.</li></ul></section>
+<section class="case-section" id="action"><p class="section-kicker">06 / التوصية</p><h2>اختبار برنامج تهيئة أولية محسّن.</h2><p>توفر المقارنة بشأن التهيئة سببًا للتحقيق في العملية، لكنها لا تثبت أن التهيئة تقلل الإلغاء. يمكن إجراء اختبار مستقبلي محدود يقارن برنامجًا محسّنًا بمجموعة مقارنة مناسبة.</p><ol><li>تحديد شروط الأهلية وتسجيل تاريخ واضح لبدء البرنامج.</li><li>استخدام مجموعة مقارنة مناسبة، مع التوزيع العشوائي حيثما أمكن.</li><li>تسجيل الحضور والتفاعل قبل بدء نافذة قياس الإلغاء.</li><li>تحديد نتيجة الاحتفاظ وفترة المتابعة مسبقًا.</li><li>عرض تقدير الأثر مع فواصل الثقة.</li></ol></section>
+<section class="case-section" id="reproduce"><p class="section-kicker">07 / إعادة التنفيذ</p><h2>استكشف العمل وأعد تنفيذ التحليل.</h2><p>صُممت دفاتر Jupyter للتشغيل بالتسلسل من جذر المستودع. تنشئ مرحلة المعالجة ملف البيانات المستخدم في مرحلة التحليل.</p><div class="code-panel"><span class="code-label">TERMINAL</span><pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+jupyter notebook</code></pre></div>
+<ol><li>افتح المستودع وثبّت الاعتماديات المدرجة.</li><li>شغّل <code>00_ask.ipynb</code> ثم <code>01_data_preparation.ipynb</code>.</li><li>شغّل <code>02_data_processing.ipynb</code> لإنشاء ملف CSV المعالج.</li><li>شغّل <code>03_data_analysis.ipynb</code> لإعادة تنفيذ التحليل.</li></ol>
+<div class="resource-links"><a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis" target="_blank" rel="noopener noreferrer">مستودع المشروع ↗</a><a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/reports/subscription-churn-analysis-report.md" target="_blank" rel="noopener noreferrer">التقرير التحليلي الكامل (Markdown) ↗</a><a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/tree/main" target="_blank" rel="noopener noreferrer">دفاتر التحليل والملفات ↗</a></div></section>
+</div></div></main>
+<footer class="site-footer"><div class="container footer-inner"><span>© <span data-current-year></span> Mohammed Elshaikh</span><a href="../">العودة إلى الملف المهني ↑</a></div></footer>
+<script>document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new Date().getFullYear());</script>
+</body></html>
