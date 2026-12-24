@@ -3,8 +3,8 @@
 A responsive bilingual (English/Arabic) static portfolio built with plain HTML, CSS, and vanilla JavaScript. No build step or framework is required.
 
 ## Pages
-- `index.html` — bilingual portfolio homepage, selected work, development directions, skills, learning, and contact.
-- `case-study/subscription-churn.html` — detailed English case study.
+- `index.html` — bilingual portfolio homepage, selected work, development directions, skills, learning, and contact.\n- Both case-study languages are available from the language link in the page header.
+- `case-study/subscription-churn.html` — detailed English case study.\n- `case-study/subscription-churn-ar.html` — Arabic RTL version of the case study.
 
 ## Features
 - English and Arabic interface with RTL layout.
