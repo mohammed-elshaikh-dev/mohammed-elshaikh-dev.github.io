@@ -89,7 +89,7 @@
   };
   let language = localStorage.getItem("portfolio-language") || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en");
   setLanguage(language);
-  document.querySelector("[data-language]")?.addEventListener("click",() => { language = language === "en" ? "ar" : "en"; setLanguage(language); });
+  document.querySelector("[data-language]")?.addEventListener("click",() => { language = language === "en" ? "ar" : "en"; setLanguage(language); applyTheme(); });
   const themeOrder = ["auto","light","dark"];
   const themeNames = {auto:{en:"Auto",ar:"تلقائي"},light:{en:"Light",ar:"فاتح"},dark:{en:"Dark",ar:"داكن"}};
   const themeIcons = {auto:"◐",light:"☼",dark:"☾"};
