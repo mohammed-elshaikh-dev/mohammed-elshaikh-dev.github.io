@@ -16,7 +16,7 @@
 <header class="site-header"><div class="container header-inner">
 <a class="wordmark" href="../">MOHAMMED<span>.</span></a>
 <nav class="main-nav" aria-label="التنقل الرئيسي"><a href="../#work">المشروعات</a><a href="../#about">نبذة عني</a><a href="../#contact">التواصل</a></nav>
-<a class="header-link" href="subscription-churn.html">English ↗</a>
+<div class="header-tools"><a class="header-link" href="subscription-churn.html">English ↗</a><button class="icon-button" type="button" data-theme-toggle aria-label="تغيير المظهر">☾</button></div>
 </div></header>
 <main id="main" class="case-main">
 <section class="case-hero"><div class="container">
@@ -54,5 +54,5 @@ jupyter notebook</code></pre></div>
 <div class="resource-links"><a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis" target="_blank" rel="noopener noreferrer">مستودع المشروع ↗</a><a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/reports/subscription-churn-analysis-report.md" target="_blank" rel="noopener noreferrer">التقرير التحليلي الكامل (Markdown) ↗</a><a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/tree/main" target="_blank" rel="noopener noreferrer">دفاتر التحليل والملفات ↗</a></div></section>
 </div></div></main>
 <footer class="site-footer"><div class="container footer-inner"><span>© <span data-current-year></span> Mohammed Elshaikh</span><a href="../">العودة إلى الملف المهني ↑</a></div></footer>
-<script>document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new Date().getFullYear());</script>
+<script>const r=document.documentElement,b=document.querySelector("[data-theme-toggle]"),s=localStorage.getItem("portfolio-theme");if(s)r.dataset.theme=s;function t(){const d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);b.textContent=d?"☀":"☾"}b.addEventListener("click",()=>{const d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);r.dataset.theme=d?"light":"dark";localStorage.setItem("portfolio-theme",r.dataset.theme);t()});t();document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new Date().getFullYear());</script>
 </body></html>
