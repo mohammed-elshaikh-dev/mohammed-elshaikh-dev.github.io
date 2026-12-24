@@ -33,6 +33,6 @@ Use **Settings → Pages → Deploy from a branch**, select `main` and `/(root)`
 ## Project sources
 - GitHub profile: https://github.com/mohammed-elshaikh-dev
 - Subscription Churn Analysis: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis
-- Analytical report: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/reports/subscription-churn-analysis-report.md
+- Analytical report: https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/English/reports/subscription-churn-analysis-report.md
 
 The portfolio currently presents one completed and documented case study. Other areas are clearly described as development directions, not as completed projects.
