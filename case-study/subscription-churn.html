@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="A descriptive and inferential analysis of subscription cancellation patterns, effect sizes, adjusted associations, limitations, and a proposed next experiment.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Subscription Churn Analysis — Mohammed">
+  <meta property="og:description" content="An explanatory statistical study of 2,400 subscription records.">
+  <meta property="og:url" content="https://mohammed-elshaikh-dev.github.io/case-study/subscription-churn.html">
+  <link rel="canonical" href="https://mohammed-elshaikh-dev.github.io/case-study/subscription-churn.html">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <script src="../js/main.js" defer></script>
+  <title>Subscription Churn Analysis — Mohammed</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">MOHAMMED<span>.</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../#work">Projects</a><a href="../#about">About</a><a href="../#contact">Contact</a>
+      </nav>
+      <a class="header-link" href="https://github.com/mohammed-elshaikh-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="main" class="case-main">
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="../">← Back to portfolio</a>
+        <p class="eyebrow">CASE STUDY 01 · DATA ANALYTICS</p>
+        <h1>Subscription <span>Churn</span> Analysis</h1>
+        <p class="case-lead">Which subscriber characteristics are associated with cancellation, how strong are those associations, and which potential intervention deserves further testing?</p>
+        <div class="case-meta"><span>DESCRIPTIVE & INFERENTIAL ANALYSIS</span><span>PYTHON · SQL · STATISTICS</span><span>24 DECEMBER 2026</span></div>
+      </div>
+    </section>
+
+    <section class="container overview-strip" aria-label="Dataset summary">
+      <div><strong>2,400</strong><span>records</span></div>
+      <div><strong>12</strong><span>original columns</span></div>
+      <div><strong>223</strong><span>cancellations</span></div>
+      <div><strong>9.29%</strong><span>observed cancellation rate</span></div>
+    </section>
+
+    <div class="container case-layout">
+      <aside class="case-sidebar">
+        <p class="sidebar-label">ON THIS PAGE</p>
+        <a href="#question">01 · Question</a>
+        <a href="#data">02 · Data</a>
+        <a href="#method">03 · Method</a>
+        <a href="#findings">04 · Findings</a>
+        <a href="#limitations">05 · Limitations</a>
+        <a href="#recommendation">06 · Recommendation</a>
+        <a href="#reproduce">07 · Reproduce</a>
+      </aside>
+
+      <div class="case-content">
+        <section class="case-section" id="question">
+          <p class="section-kicker">01 / QUESTION</p>
+          <h2>Start with an explanatory question.</h2>
+          <p>The goal was not to predict which individual subscriber would cancel. It was to compare subscribers who cancelled with those who continued, estimate the strength of observed associations, and identify one operational hypothesis that could be tested prospectively.</p>
+          <div class="callout"><strong>Analytical boundary</strong><p>This is an explanatory analysis of observational records. Statistical association is not evidence that a characteristic caused cancellation.</p></div>
+        </section>
+
+        <section class="case-section" id="data">
+          <p class="section-kicker">02 / DATA</p>
+          <h2>What the dataset contains.</h2>
+          <p>The raw dataset contains 2,400 records and 12 original columns. It records 223 cancellations (9.29%) and 2,177 continuing subscriptions (90.71%). The outcome distribution was retained; the analysis did not artificially rebalance the classes.</p>
+          <div class="data-split" role="img" aria-label="Of 2,400 records, 223 were cancelled and 2,177 continued.">
+            <div class="split-cancelled"></div><div class="split-retained"></div>
+          </div>
+          <div class="split-legend"><span><i class="legend-dot cancelled"></i>Cancelled: 223 (9.29%)</span><span><i class="legend-dot retained"></i>Continued: 2,177 (90.71%)</span></div>
+          <p class="small-note">The source, collection process, extraction date, and sampling frame are not fully documented. The dataset is not classified here as real or synthetic.</p>
+        </section>
+
+        <section class="case-section" id="method">
+          <p class="section-kicker">03 / METHOD</p>
+          <h2>A documented six-stage workflow.</h2>
+          <p>The project follows the six stages of the Google Data Analytics process. The analysis combines descriptive comparisons, statistical tests, effect sizes, adjusted logistic regression, sensitivity analysis, and bootstrap resampling.</p>
+          <ol class="workflow-list">
+            <li><span>ASK</span><p>Define the analytical question, outcome, and scope.</p></li>
+            <li><span>PREPARE</span><p>Inspect the raw data, its structure, and its documented limitations.</p></li>
+            <li><span>PROCESS</span><p>Preserve the raw file, document transformations, and validate the processed data.</p></li>
+            <li><span>ANALYZE</span><p>Compare groups, estimate effect sizes, test associations, and fit adjusted models.</p></li>
+            <li><span>SHARE</span><p>Communicate estimates, uncertainty, limitations, and reproducible outputs.</p></li>
+            <li><span>ACT</span><p>Propose a prospective test rather than claiming a proven intervention.</p></li>
+          </ol>
+          <h3>Key modelling decisions</h3>
+          <ul>
+            <li>No records were deleted and no missing values were imputed.</li>
+            <li>Monthly price was not entered alongside plan because the two fields map perfectly to one another in this dataset.</li>
+            <li>Tenure was excluded from the primary analysis because its definition and measurement reference are unclear.</li>
+            <li>Identifiers, subscription dates, and a diagnostic flag were excluded as explanatory predictors.</li>
+            <li>Accuracy was not used as a headline metric; cancellations account for only 9.29% of records.</li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="findings">
+          <p class="section-kicker">04 / FINDINGS</p>
+          <h2>What the analysis found.</h2>
+          <p class="finding-intro">The effect sizes below describe associations in this dataset. They are not causal effects and should not be read as validated churn-risk rules.</p>
+
+          <div class="finding">
+            <div class="finding-heading"><h3>Support tickets</h3><span class="finding-value">0.201</span></div>
+            <p>Rank-biserial effect size; the strongest bivariate association reported. It remained statistically significant after Holm adjustment (adjusted p &lt; 0.001).</p>
+            <span class="finding-tag">BIVARIATE ASSOCIATION</span>
+          </div>
+          <div class="finding">
+            <div class="finding-heading"><h3>Onboarding attendance</h3><span class="finding-value">V = 0.068</span></div>
+            <p>Cramér’s V indicates a small association. The observed cancellation rate was 11.51% among non-attendees and 7.46% among attendees.</p>
+            <div class="comparison-chart" role="img" aria-label="Cancellation rate: 11.51 percent for subscribers who did not attend onboarding, compared with 7.46 percent for attendees.">
+              <div class="comparison-row"><span>Did not attend</span><div class="comparison-track"><i style="width:100%"></i></div><strong>11.51%</strong></div>
+              <div class="comparison-row"><span>Attended</span><div class="comparison-track"><i style="width:64.8%"></i></div><strong>7.46%</strong></div>
+            </div>
+            <span class="finding-tag">BIVARIATE ASSOCIATION · HOLM-ADJUSTED p = 0.00516</span>
+          </div>
+          <div class="finding">
+            <div class="finding-heading"><h3>Monthly sessions</h3><span class="finding-value">−0.113</span></div>
+            <p>Rank-biserial effect size. The bivariate association remained statistically significant after Holm adjustment (adjusted p = 0.02676). A quadratic term improved the single-predictor model (LRT = 25.429, p = 4.59 × 10⁻⁷), suggesting a non-linear relationship.</p>
+            <span class="finding-tag">NON-LINEAR PATTERN TESTED</span>
+          </div>
+
+          <h3>Adjusted model associations</h3>
+          <p>In the full logistic regression model, monthly billing was associated with higher odds of cancellation than annual billing. These are adjusted odds ratios, conditional on the other included terms.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Comparison</th><th>Adjusted OR</th><th>95% CI</th><th>p-value</th></tr></thead>
+              <tbody>
+                <tr><td>Monthly vs annual billing</td><td>1.528</td><td>1.123–2.080</td><td>0.0070</td></tr>
+                <tr><td>Business vs Basic plan</td><td>0.671</td><td>0.473–0.952</td><td>0.0255</td></tr>
+                <tr><td>Advanced vs Basic plan</td><td>0.628</td><td>0.448–0.880</td><td>0.0068</td></tr>
+                <tr><td>No onboarding vs attended</td><td>1.670</td><td>1.256–2.220</td><td>0.0004</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">An odds ratio of 1.528 means 52.8% higher odds relative to the reference category, not a 52.8 percentage-point increase in cancellation probability. The onboarding estimate is particularly sensitive to the undocumented timing of that field.</p>
+
+          <h3>Model sensitivity</h3>
+          <p>Billing and plan estimates remained directionally similar in a broad sensitivity model that excluded support tickets, monthly sessions, discount, and onboarding. For example, the monthly-versus-annual billing OR was 1.4406 (95% CI 1.0673–1.9444). This supports some robustness to those exclusions, but does not resolve data provenance, timing, or unmeasured confounding.</p>
+        </section>
+
+        <section class="case-section" id="limitations">
+          <p class="section-kicker">05 / LIMITATIONS</p>
+          <h2>What the data cannot establish.</h2>
+          <ul class="limitations-list">
+            <li><strong>Incomplete data provenance.</strong> The source, collection process, extraction date, and sampling frame are not fully documented.</li>
+            <li><strong>Unclear measurement timing.</strong> The timing of support tickets, sessions, discounts, and onboarding is undocumented. Some fields may have been measured after, or in response to, cancellation risk.</li>
+            <li><strong>Remaining field uncertainty.</strong> The timing of plan, billing cycle, and payment method is not confirmed by source documentation.</li>
+            <li><strong>Observational design.</strong> The analysis cannot identify causal effects; unobserved confounding and selection mechanisms may remain.</li>
+            <li><strong>No financial variables.</strong> Revenue loss, intervention cost, and return on investment cannot be estimated defensibly.</li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="recommendation">
+          <p class="section-kicker">06 / RECOMMENDATION</p>
+          <h2>Test an improved onboarding programme.</h2>
+          <p>The onboarding comparison provides a reason to investigate the process, not proof that onboarding reduces churn. A limited prospective test could compare an improved onboarding programme with a suitable comparison group.</p>
+          <ol class="action-list">
+            <li>Define eligibility and record a clear programme start date.</li>
+            <li>Use a suitable comparison group, with random assignment where feasible.</li>
+            <li>Record onboarding attendance and engagement before the cancellation outcome window.</li>
+            <li>Predefine the retention outcome and follow-up period.</li>
+            <li>Report an effect estimate with confidence intervals.</li>
+          </ol>
+        </section>
+
+        <section class="case-section" id="reproduce">
+          <p class="section-kicker">07 / REPRODUCE</p>
+          <h2>Explore the work and reproduce the analysis.</h2>
+          <p>The notebooks are designed to run in sequence from the repository root. The processing notebook creates the processed dataset used by the analysis notebook.</p>
+          <div class="code-panel">
+            <span class="code-label">TERMINAL</span>
+            <pre><code>python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS / Linux:
+source .venv/bin/activate
+
+python -m pip install -r requirements.txt
+jupyter notebook</code></pre>
+          </div>
+          <ol class="reproduce-list">
+            <li>Open the repository and install the listed dependencies.</li>
+            <li>Run <code>00_ask.ipynb</code>, then <code>01_data_preparation.ipynb</code>.</li>
+            <li>Run <code>02_data_processing.ipynb</code> to create the processed CSV.</li>
+            <li>Run <code>03_data_analysis.ipynb</code> to reproduce the analysis.</li>
+          </ol>
+          <div class="resource-links">
+            <a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+            <a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/reports/subscription-churn-analysis-report.md" target="_blank" rel="noopener noreferrer">Full analytical report (Markdown) ↗</a>
+            <a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/00_ask.ipynb" target="_blank" rel="noopener noreferrer">Ask notebook ↗</a>
+            <a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/01_data_preparation.ipynb" target="_blank" rel="noopener noreferrer">Prepare notebook ↗</a>
+            <a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/02_data_processing.ipynb" target="_blank" rel="noopener noreferrer">Process notebook ↗</a>
+            <a href="https://github.com/mohammed-elshaikh-dev/subscription-churn-analysis/blob/main/03_data_analysis.ipynb" target="_blank" rel="noopener noreferrer">Analyze notebook ↗</a>
+          </div>
+          <p class="small-note">The repository currently contains the report in Markdown format. No PDF download is linked here because a PDF file is not present at the previous report path.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>© <span data-current-year></span> Mohammed Elshaikh</span><a href="../">Back to portfolio ↑</a></div>
+  </footer>
+</body>
+</html>
